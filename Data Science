@@ -1,0 +1,21 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+
+# Sample Data: Quarterly Sales
+data = {
+    'Quarter': ['Q1 2024', 'Q2 2024', 'Q3 2024', 'Q4 2024'],
+    'Sales': [450, 520, 680, 750]
+}
+df = pd.DataFrame(data)
+
+# Create the Chart
+# Note: Pyodide handles the figure generation, just use plt commands.
+plt.figure(figsize=(8, 4))
+plt.bar(df['Quarter'], df['Sales'], color=['#3b82f6', '#10b981', '#f59e0b', '#ef4444'])
+plt.title('Quarterly Sales Performance (Million $)', fontsize=14)
+plt.xlabel('Quarter', fontsize=12)
+plt.ylabel('Sales Revenue', fontsize=12)
+plt.grid(axis='y', linestyle='--', alpha=0.6)
+plt.tight_layout()
+# The final plt object will be automatically captured and rendered!
